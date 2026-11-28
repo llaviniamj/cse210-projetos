@@ -2,17 +2,29 @@ using System;
 
 public class Comentario
 {
-    public string NomeAutor { get; set; }
-    public string Texto { get; set; }
+    private string _nomeAutor;
+    private string _texto;
 
     public Comentario(string nomeAutor, string texto)
     {
-        NomeAutor = nomeAutor;
-        Texto = texto;
+        _nomeAutor = nomeAutor;
+        _texto = texto;
+    }
+
+    public string NomeAutor
+    {
+        get { return _nomeAutor; }
+        set { _nomeAutor = value; }
+    }
+
+    public string Texto
+    {
+        get { return _texto; }
+        set { _texto = value; }
     }
 
     public string ObterResumo()
     {
-        return $"{NomeAutor}: {Texto}";
+        return $"{_nomeAutor}: {_texto}";
     }
 }
